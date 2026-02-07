@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Bulletin de Paie - France</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Simulateur de Paie HR</h1>
+        
+<div class="input-section">
+    <div class="form-group">
+        <label>Salaire Horaire Brut (€) :</label>
+        <input type="number" id="tauxHoraire" value="12" step="0.01">
+    </div>
+    <div class="form-group">
+        <label>Heures Normales (Mois) :</label>
+        <input type="number" id="heuresBase" value="151.67">
+    </div>
+    <div class="form-group">
+        <label>Heures Sup (25%) :</label>
+        <input type="number" id="heuresSup" value="0">
+    </div>
+    <div class="form-group">
+        <label>Statut :</label>
+        <select id="statut">
+            <option value="employe">Employé (Non-Cadre)</option>
+            <option value="cadre">Cadre</option>
+        </select>
+    </div>
+    <button onclick="genererBulletin()">Calculer la Paie</button>
+</div>
+
+        <div id="bulletin" class="payslip-card" style="display:none;">
+            <h2>BULLETIN DE PAIE</h2>
+            <div class="header-info">
+                <p><strong>Employé :</strong> <span id="resNom"></span></p>
+                <p><strong>Période :</strong> Février 2026</p>
+            </div>
+
+            <table class="payslip-table">
+    <thead>
+        <tr>
+            <th>Rubriques</th>
+            <th>Base</th>
+            <th>Taux Salarial</th>
+            <th>Montant</th>
+        </tr>
+    </thead>
+    <tbody id="corpsBulletin">
+        </tbody>
+    <tfoot>
+        <tr class="total-row">
+            <td colspan="3">NET À PAYER AVANT IMPÔT</td>
+            <td id="resNet">0.00 €</td>
+        </tr>
+    </tfoot>
+</table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
